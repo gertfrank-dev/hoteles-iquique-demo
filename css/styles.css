@@ -339,3 +339,4 @@ textarea.inp{min-height:110px;resize:vertical}
 [data-tema=andino] .room{border-top:4px solid var(--primary)}
 [data-tema=andino] .marco{outline:2px solid var(--accent);outline-offset:-12px}
 [data-tema=andino] .btn{border-radius:4px}
+@media(max-width:600px){.showroom{display:flex;left:8px;right:84px;bottom:14px;overflow-x:auto;padding:6px;gap:4px}.showroom b{display:none}.showroom a,.showroom span{flex:none}}
