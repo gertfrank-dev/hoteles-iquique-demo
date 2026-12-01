@@ -7,9 +7,9 @@ const STR = {
     cinta: 'Sitio de demostración · Diseñado por', habitaciones: 'Habitaciones', experiencias: 'Experiencias', eventos: 'Eventos', contacto: 'Contacto',
     reservar: 'Reservar', ingresar: 'Ingresar', micuenta: 'Mi cuenta', panel: 'Panel admin', salir: 'Salir',
     llegada: 'Llegada', salida: 'Salida', huespedes: 'Huéspedes', buscar: 'Ver disponibilidad', noche: 'noche', noches: 'noches', desde: 'Desde',
-    porNoche: 'por noche · IVA y desayuno incluidos', verHab: 'Ver habitación', todasHab: 'Ver todas las habitaciones', casa: 'La casona',
+    porNoche: 'por noche · IVA y desayuno incluidos', verHab: 'Ver habitación', todasHab: 'Ver todas las habitaciones', casa: 'El hotel',
     nuestrasHab: 'Nuestras habitaciones', habLead: 'Cinco categorías, todas con desayuno buffet, wifi de fibra y aire acondicionado.',
-    servicios: 'Servicios', servLead: 'Lo que hace distinta una estadía en la Casona.', descubre: 'Descubre Iquique',
+    servicios: 'Servicios', servLead: 'Lo que hace distinta su estadía.', descubre: 'Descubre Iquique',
     expLead: 'El hotel es el punto de partida. Le ayudamos a organizar cada salida.', comoLlegar: 'Cómo llegar', direccion: 'Dirección',
     telefono: 'Teléfono', correo: 'Correo', horario: 'Check-in / Check-out', cotizar: 'Cotizar evento', personas: 'personas',
     capacidad: 'Capacidad', superficie: 'Superficie', cama: 'Cama', vista: 'Vista', incluye: 'Incluye', reservarEsta: 'Reservar esta habitación',
@@ -40,9 +40,9 @@ const STR = {
     cinta: 'Demo site · Designed by', habitaciones: 'Rooms', experiencias: 'Experiences', eventos: 'Events', contacto: 'Contact',
     reservar: 'Book now', ingresar: 'Sign in', micuenta: 'My account', panel: 'Admin panel', salir: 'Sign out',
     llegada: 'Check-in', salida: 'Check-out', huespedes: 'Guests', buscar: 'Check availability', noche: 'night', noches: 'nights', desde: 'From',
-    porNoche: 'per night · VAT and breakfast included', verHab: 'View room', todasHab: 'See all rooms', casa: 'The mansion',
+    porNoche: 'per night · VAT and breakfast included', verHab: 'View room', todasHab: 'See all rooms', casa: 'The hotel',
     nuestrasHab: 'Our rooms', habLead: 'Five categories, all with buffet breakfast, fibre wifi and air conditioning.',
-    servicios: 'Services', servLead: 'What makes a stay at the Casona different.', descubre: 'Discover Iquique',
+    servicios: 'Services', servLead: 'What makes your stay different.', descubre: 'Discover Iquique',
     expLead: 'The hotel is your starting point. We help you plan every outing.', comoLlegar: 'Getting here', direccion: 'Address',
     telefono: 'Phone', correo: 'Email', horario: 'Check-in / Check-out', cotizar: 'Request a quote', personas: 'guests',
     capacidad: 'Capacity', superficie: 'Size', cama: 'Bed', vista: 'View', incluye: 'Includes', reservarEsta: 'Book this room',
@@ -112,7 +112,7 @@ const showroom = new URLSearchParams(location.search).has('showroom');
 let lang = 'es';
 try { lang = localStorage.getItem('hid_lang') || (navigator.language || 'es').slice(0, 2); } catch (e) {}
 if (!STR[lang]) lang = 'es';
-const t = k => STR[lang][k] ?? k;
+const t = k => (T && T.textos && T.textos[lang] && T.textos[lang][k]) ?? STR[lang][k] ?? k;
 const L = o => (o && typeof o === 'object') ? (o[lang] ?? o.es) : (o ?? '');
 
 const KEY = `hid_${slug}_v1`;
@@ -131,13 +131,13 @@ function seed() {
           const n = 1 + Math.floor(r() * 4), ini = addD(base, d), fin = addD(base, d + n);
           let estado = 'confirmada';
           if (d + n <= 0) estado = 'completada'; else if (d <= 0) estado = 'checkin'; else if (r() < 0.12) estado = 'pendiente'; else if (r() < 0.06) estado = 'cancelada';
-          out.push({ id: 'CB' + (1000 + out.length * 7 + Math.floor(r() * 7)), hab: h.id, nombre: nombres[Math.floor(r() * nombres.length)], email: '', ini, fin, huespedes: Math.min(h.capacidad, 1 + Math.floor(r() * h.capacidad)), canal: canales[Math.floor(r() * canales.length)], estado, total: h.precio * n, extras: [], creada: addD(ini, -Math.floor(r() * 30)) });
+          out.push({ id: T.monograma + (1000 + out.length * 7 + Math.floor(r() * 7)), hab: h.id, nombre: nombres[Math.floor(r() * nombres.length)], email: '', ini, fin, huespedes: Math.min(h.capacidad, 1 + Math.floor(r() * h.capacidad)), canal: canales[Math.floor(r() * canales.length)], estado, total: h.precio * n, extras: [], creada: addD(ini, -Math.floor(r() * 30)) });
           d += n + Math.floor(r() * 2);
         } else d += 1 + Math.floor(r() * 2);
       }
     }
   });
-  out.push({ id: 'CB0907', hab: 'deluxe', nombre: 'Huésped Demo', email: 'huesped@demo.cl', ini: addD(base, -60), fin: addD(base, -57), huespedes: 2, canal: 'Web directa', estado: 'completada', total: 3 * 109900, extras: [], creada: addD(base, -80), propia: true });
+  out.push({ id: T.monograma + '0907', hab: 'deluxe', nombre: 'Huésped Demo', email: 'huesped@demo.cl', ini: addD(base, -60), fin: addD(base, -57), huespedes: 2, canal: 'Web directa', estado: 'completada', total: 3 * 109900, extras: [], creada: addD(base, -80), propia: true });
   return {
     reservas: out, mensajes: [{ fecha: addD(base, -1), nombre: 'Rodrigo Álvarez', email: 'rodrigo@contratistanorte.cl', asunto: 'Convenio corporativo', texto: 'Somos contratistas en faena y necesitamos 6 habitaciones de lunes a jueves durante marzo. ¿Tienen tarifa por volumen?' }],
     precios: {}, ocultas: {}, user: null
@@ -170,7 +170,8 @@ function aplicarTema() {
   Object.entries(c).forEach(([k, v]) => r.setProperty('--' + k, v));
   r.setProperty('--f-titulo', T.fuentes.titulo); r.setProperty('--f-texto', T.fuentes.texto);
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = T.fuentes.url; document.head.appendChild(l);
-  document.title = `${T.tipo} ${T.nombre} · ${T.ciudad}`;
+  document.title = `${T.titulo || T.tipo + ' ' + T.nombre} · ${T.ciudad}`;
+  document.documentElement.dataset.tema = T.id;
   document.documentElement.lang = lang;
 }
 const logo = (claro) => `<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="32" rx="29" ry="30" fill="none" stroke="var(--accent)" stroke-width="1.5"/><ellipse cx="32" cy="32" rx="25" ry="26" fill="none" stroke="var(--accent)" stroke-width=".8"/><text x="32" y="38" text-anchor="middle" font-family="${esc(T.fuentes.titulo)}" font-size="21" font-weight="600" fill="${claro ? 'var(--darkInk)' : 'var(--ink)'}">${esc(T.monograma)}</text><path d="M24 46h16" stroke="var(--accent)" stroke-width="1"/><circle cx="32" cy="15" r="1.6" fill="var(--accent)"/></svg>`;
@@ -200,7 +201,7 @@ function pie() {
     <div><h4>${t('habitaciones')}</h4>${habs().map(h => `<a href="#hab-${h.id}">${esc(L(h.nombre))}</a>`).join('')}</div>
     <div><h4>${T.nombre.split(' ')[0]}</h4><a href="#experiencias">${t('experiencias')}</a><a href="#eventos">${t('eventos')}</a><a href="#contacto">${t('contacto')}</a><a href="#login">${t('ingresar')}</a></div>
     <div><h4>${t('contacto')}</h4><p style="opacity:.85">${esc(c.direccion)}<br>${esc(c.telefono)}<br>${esc(c.email)}</p></div>
-  </div><div class="legal"><span>© ${new Date().getFullYear()} ${esc(T.tipo)} ${esc(T.nombre)} · ${t('cinta')} ${BYMAX.nombre}</span><a href="#creditos" style="display:inline">${t('creditos')}</a></div></div></footer>`;
+  </div><div class="legal"><span>© ${new Date().getFullYear()} ${esc(T.titulo || T.tipo + ' ' + T.nombre)} · ${t('cinta')} ${BYMAX.nombre}</span><a href="#creditos" style="display:inline">${t('creditos')}</a></div></div></footer>`;
 }
 
 /* ---------- Páginas ---------- */
@@ -235,7 +236,7 @@ function pInicio() {
 }
 function secExp(n) {
   return `<section class="band"><div class="wrap"><div class="shead"><div><div class="kicker">${t('experiencias')}</div><h2>${t('descubre')}</h2><p class="lead" style="margin-top:12px">${t('expLead')}</p></div>${n ? `<a class="btn line" href="#experiencias">${t('noMas')}</a>` : ''}</div>
-  <div class="exps">${T.experiencias.slice(0, n || 99).map(e => `<article class="exp"><img src="${IMG(e.foto, 960)}" alt="" loading="lazy"><div><span class="km">${esc(e.km)}</span><h3>${esc(L(e.t))}</h3><p>${esc(L(e.d))}</p></div></article>`).join('')}</div></div></section>`;
+  <div class="exps">${T.experiencias.slice(0, n || 99).map(e => `<article class="exp"><img src="${IMG(e.foto, 960)}" alt="" loading="lazy"><div><span class="km">${esc(L(e.km))}</span><h3>${esc(L(e.t))}</h3><p>${esc(L(e.d))}</p></div></article>`).join('')}</div></div></section>`;
 }
 function secEventos() {
   const e = T.eventos;
@@ -398,7 +399,7 @@ function aMensajes() {
 
 /* ---------- Créditos y vitrina ---------- */
 function pCreditos() {
-  return phead(t('creditos'), t('fotosRef')) + `<section class="band"><div class="wrap"><ul class="creditos">${Object.values(FOTOS).map(f => { const n = decodeURIComponent(f.p.split('/').pop()); return `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(n)}" target="_blank" rel="noopener">${esc(n.replace(/_/g, ' '))}</a> — ${esc(f.a)} · ${esc(f.l)}</li>`; }).join('')}</ul></div></section>`;
+  return phead(t('creditos'), t('fotosRef')) + `<section class="band"><div class="wrap"><ul class="creditos">${Object.entries(FOTOS).filter(([k]) => new RegExp(`[:\\[,]"${k}"`).test(JSON.stringify(T))).map(([, f]) => { const n = decodeURIComponent(f.p.split('/').pop()); return `<li><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(n)}" target="_blank" rel="noopener">${esc(n.replace(/_/g, ' '))}</a> — ${esc(f.a)} · ${esc(f.l)}</li>`; }).join('')}</ul></div></section>`;
 }
 function vitrina() {
   document.title = 'Demos de hoteles · Bymax';
@@ -484,7 +485,7 @@ document.addEventListener('submit', e => {
     if (!fd.nombre.trim() || !fd.email.trim() || !fd.fono.trim()) { $('#rerr').textContent = t('completa'); return; }
     const h = hab(R.hab), x = totalR();
     if (!libres(h, busq.ini, busq.fin)) { R.paso = 1; go(); return; }
-    let id; do { id = 'CB' + Math.floor(2000 + Math.random() * 7999); } while (S.reservas.some(r => r.id === id));
+    let id; do { id = T.monograma + Math.floor(2000 + Math.random() * 7999); } while (S.reservas.some(r => r.id === id));
     S.reservas.push({ id, hab: h.id, nombre: fd.nombre.trim(), email: fd.email.trim(), ini: busq.ini, fin: busq.fin, huespedes: busq.pax, canal: 'Web directa', estado: 'confirmada', total: x.tot, extras: R.extras, creada: hoyS(), propia: !!(S.user && S.user.rol === 'huesped') || fd.email.trim().toLowerCase() === 'huesped@demo.cl' });
     save(); R.ultimo = id; R.paso = 3; go();
   }

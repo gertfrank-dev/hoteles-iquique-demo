@@ -17,7 +17,10 @@ Todo funciona con datos falsos guardados en el navegador (localStorage). No hay 
 | Ruta | Qué muestra |
 |---|---|
 | `/` | Vitrina con los cuatro estilos |
-| `/salitrero` | Casona Baquedano Hotel |
+| `/salitrero` | Casona Baquedano Hotel (estilo salitrero) |
+| `/sostenible` | Hotel Brisa Pampa (estilo sostenible) |
+| `/vip` | Cavancha Grand Hotel & Spa (estilo VIP) |
+| `/andino` | Tambo Tarapacá, Pica (estilo andino) |
 | `/salitrero?showroom` | Lo mismo, con el botón flotante para cambiar de estilo en una reunión |
 
 Cuentas de prueba: `huesped@demo.cl` / `demo1234` y `admin@demo.cl` / `demo1234` (también se muestran en la pantalla de login).

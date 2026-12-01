@@ -295,3 +295,47 @@ textarea.inp{min-height:110px;resize:vertical}
 @media(max-width:1000px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.vgrid{grid-template-columns:1fr}.vcard{min-height:320px}}
 .creditos li{margin-bottom:8px;font-size:14px}
+
+/* ===== Variantes por estilo ===== */
+/* Sostenible: formas suaves y etiquetas limpias */
+[data-tema=sostenible] .btn,[data-tema=sostenible] .inp,[data-tema=sostenible] .panel,[data-tema=sostenible] .caja,[data-tema=sostenible] .kpi,[data-tema=sostenible] .auth,[data-tema=sostenible] .chk,[data-tema=sostenible] .demo-cred{border-radius:12px}
+[data-tema=sostenible] .room,[data-tema=sostenible] .exp,[data-tema=sostenible] .opc,[data-tema=sostenible] .rcard,[data-tema=sostenible] .buscador,[data-tema=sostenible] .ok-box,[data-tema=sostenible] .pasos,[data-tema=sostenible] .servs,[data-tema=sostenible] .specs{border-radius:18px;overflow:hidden}
+[data-tema=sostenible] .room figure img,[data-tema=sostenible] .opc img,[data-tema=sostenible] .rcard img{border-radius:12px}
+[data-tema=sostenible] .room figure{margin:10px 10px 0;border-radius:12px}
+[data-tema=sostenible] .kicker{font-family:var(--f-texto);font-style:normal;font-size:15px;font-weight:700;color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,transparent);padding:5px 12px;border-radius:30px;display:inline-flex;width:fit-content}
+[data-tema=sostenible] .kicker::before{width:8px;height:8px;border-radius:50%;background:currentColor}
+[data-tema=sostenible] .hero .kicker{background:rgba(255,255,255,.16);color:#fff}
+[data-tema=sostenible] .fotos2 img,[data-tema=sostenible] .split>img{border-radius:18px}
+[data-tema=sostenible] .split{gap:20px;padding:20px;background:var(--bg)}
+[data-tema=sostenible] .split>div{border-radius:18px}
+[data-tema=sostenible] .marco{outline:0}
+[data-tema=sostenible] .estado{border-radius:20px}
+
+/* VIP: noche, centrado y filetes dorados */
+[data-tema=vip]{color-scheme:dark}
+[data-tema=vip] .hero .wrap{display:grid;justify-items:center;text-align:center}
+[data-tema=vip] .hero h1{max-width:15ch;font-weight:500}
+[data-tema=vip] .hero .kicker{justify-content:center}
+[data-tema=vip] .hero .kicker::after{content:"";width:34px;height:1px;background:#f1dcb5}
+[data-tema=vip] .hero p.lema{margin-inline:auto}
+[data-tema=vip] .hero::after{background:linear-gradient(180deg,rgba(8,7,6,.45) 0%,rgba(8,7,6,.2) 40%,rgba(8,7,6,.85) 100%)}
+[data-tema=vip] h1,[data-tema=vip] h2,[data-tema=vip] h3{font-weight:500}
+[data-tema=vip] .room,[data-tema=vip] .panel,[data-tema=vip] .caja,[data-tema=vip] .opc,[data-tema=vip] .kpi{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+[data-tema=vip] .room:hover{box-shadow:0 18px 40px rgba(0,0,0,.5)}
+[data-tema=vip] .btn.acc{color:#141210}
+[data-tema=vip] .top{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+[data-tema=vip] .estado{filter:saturate(.8) brightness(.95)}
+[data-tema=vip] .mapa iframe{filter:grayscale(1) invert(.92) contrast(.9)}
+[data-tema=vip] .oscuro{border-block:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+
+/* Andino: franjas geométricas inspiradas en textiles, sin símbolos específicos */
+[data-tema=andino]{--franja:linear-gradient(135deg,var(--accent) 25%,transparent 25%) -8px 0/16px 16px,linear-gradient(225deg,var(--accent) 25%,transparent 25%) -8px 0/16px 16px,linear-gradient(315deg,var(--primary) 25%,transparent 25%) 0 0/16px 16px,linear-gradient(45deg,var(--primary) 25%,transparent 25%) 0 0/16px 16px}
+[data-tema=andino] .oscuro,[data-tema=andino] .pie,[data-tema=andino] .cinta{position:relative}
+[data-tema=andino] .oscuro::before,[data-tema=andino] .pie::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:var(--franja);background-color:var(--dark)}
+[data-tema=andino] .oscuro{padding-top:calc(clamp(56px,8vw,110px) + 16px)}
+[data-tema=andino] .pie{padding-top:76px}
+[data-tema=andino] .kicker::before{width:30px;height:10px;background:linear-gradient(135deg,var(--accent) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,var(--accent) 25%,transparent 25%) -5px 0/10px 10px}
+[data-tema=andino] .hero .kicker::before{background:linear-gradient(135deg,#f1dcb5 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,#f1dcb5 25%,transparent 25%) -5px 0/10px 10px}
+[data-tema=andino] .room{border-top:4px solid var(--primary)}
+[data-tema=andino] .marco{outline:2px solid var(--accent);outline-offset:-12px}
+[data-tema=andino] .btn{border-radius:4px}
