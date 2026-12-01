@@ -1,5 +1,7 @@
 # Demos de hoteles para Iquique — Bymax
 
+Demo en vivo: https://hoteles-iquique-demo.vercel.app
+
 Sitio estático (HTML, CSS y JS sin framework) con cuatro estilos de hotel que comparten las mismas funciones de demostración:
 
 - Portada con buscador de disponibilidad, habitaciones, servicios, experiencias, eventos y mapa.
