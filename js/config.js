@@ -448,8 +448,8 @@ const TEMAS = {
     },
     hero: 'isluga',
     textos: {
-      es: { casa: 'El tambo', servLead: 'La hospitalidad del interior de Tarapacá.' },
-      en: { casa: 'The tambo', servLead: 'Hospitality from inland Tarapacá.' }
+      es: { casa: 'El tambo', servLead: 'La hospitalidad del interior de Tarapacá.', descubre: 'Descubre Tarapacá' },
+      en: { casa: 'The tambo', servLead: 'Hospitality from inland Tarapacá.', descubre: 'Discover Tarapacá' }
     },
     lema: {
       es: 'Casa de adobe y algarrobo en el oasis de Pica, punto de partida hacia el altiplano, los salares y los pueblos andinos.',
